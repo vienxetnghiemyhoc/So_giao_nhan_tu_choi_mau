@@ -1,4 +1,4 @@
-const CACHE_NAME='gm-static-v189.76';
+const CACHE_NAME='gm-static-v197.107';
 const STATIC_ASSETS=[
   './',
   './manifest.json',
@@ -15,7 +15,7 @@ self.addEventListener('install',event=>{
 });
 
 self.addEventListener('activate',event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gm-static-v')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 
 self.addEventListener('fetch',event=>{
