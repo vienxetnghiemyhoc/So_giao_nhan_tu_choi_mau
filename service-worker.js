@@ -1,4 +1,4 @@
-const CACHE_NAME='gm-static-v221.114';
+const CACHE_NAME='gm-static-v223.115';
 const STATIC_ASSETS=[
   './',
   './manifest.json',
